@@ -1,0 +1,23 @@
+{
+  "full": {
+    "id": "quadpads-full",
+    "name": "QuadPads Full",
+    "description": "Workbench building blocks for your vault. A quadrant board that sorts projects by urgency and importance with drag and drop, and a capture pad that turns quick jots into filed notes. Enable either on its own, in the sidebar or inline in a note.",
+    "modules": ["quadrant", "pad"],
+    "showModuleSwitches": true
+  },
+  "quadrant": {
+    "id": "quadpads-quadrant",
+    "name": "QuadPads Quadrant",
+    "description": "A quadrant board for your vault that sorts projects by urgency and importance with drag and drop. Use it in the sidebar or inline in a note, with configurable folders and frontmatter fields.",
+    "modules": ["quadrant"],
+    "showModuleSwitches": false
+  },
+  "pad": {
+    "id": "quadpads-pad",
+    "name": "QuadPads Pad",
+    "description": "A capture pad for your vault that turns quick jots into filed notes on demand. Drafts stay in the note where the pad is embedded, and can be used in the sidebar or inline in a note.",
+    "modules": ["pad"],
+    "showModuleSwitches": false
+  }
+}

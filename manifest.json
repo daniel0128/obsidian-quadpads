@@ -1,0 +1,9 @@
+{
+  "id": "quadpads-full",
+  "name": "QuadPads Full",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Workbench building blocks for your vault. A quadrant board that sorts projects by urgency and importance with drag and drop, and a capture pad that turns quick jots into filed notes. Enable either on its own, in the sidebar or inline in a note.",
+  "author": "daniel0128",
+  "isDesktopOnly": true
+}

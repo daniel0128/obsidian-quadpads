@@ -1,0 +1,29 @@
+# 依赖
+node_modules/
+
+# 构建产物（发布时作为 release 附件上传，不入库）
+main.js
+main.js.map
+dist/
+
+# 测试打包产物
+tests/.utils.bundle.mjs
+
+# 本地预览 / 草稿产物
+scratch/
+*.miora
+
+# 开发记录（含本地路径与用户名，不入库）
+docs/dev-log/
+
+# 插件运行时配置（含个人路径，不入库）
+data.json
+
+# 编辑器与系统
+.obsidian/
+.workbuddy/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
