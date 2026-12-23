@@ -11,6 +11,13 @@
 2. `gh` 已登录，三个卫星仓 `daniel0128/obsidian-quadpads-{full,quadrant,pad}` 存在且已有同版本 release。
 3. Obsidian 桌面端可用（桌面端专用，`isDesktopOnly: true`）。
 
+## 分支与发布门禁
+
+- 开发只在 `dev` 进行；远端 `main` 受保护（禁直接 push，须经 PR + `verify` 检查通过，含管理员）。
+- 合并 `dev → main`：PR + Squash and merge，使 `main` 每个版本一个线性提交。
+- 门禁分两层：**CI 门禁**（`npm test` + `npm run release` + 三变体构建）与**人工门禁**（三库 `测试检查清单.md` 全部通过）；后者记在库内，CI 无法读取。决策见 `docs/adr/0001-branching-and-release.md`。
+- 发布：在 `main` 的合并提交上打与 `manifest.json` 一致的无 `v` 前缀 tag（如 `0.2.0`）并推送。`release.yml` 只由 tag 触发，校验版本号一致且 tag 指向的 commit 在 `main` 历史中，随后投递三卫星仓并建 release；禁止 `workflow_dispatch` 手动发版。
+
 ## 流程
 
 ### 1. 安装（BRAT）
@@ -46,8 +53,9 @@ node scripts/seed-test-data.mjs "<COMBO_VAULT>" --profile combo
 ### 5. 缺陷循环
 
 1. 记录缺陷（库、用例编号、复现步骤、期望 / 实际、截图描述）。
-2. 修复源码 → 升 patch 版本 → `npm run release` → 推送 tag `0.1.x` 触发 `release.yml` 同步三仓。
-3. BRAT 更新 → 只重测受影响用例 + U-3 升级路径。
+2. 在 `dev` 分支修复源码 → 升 patch 版本 → `npm run release` → 提交并推送 `dev`（CI 自动跑）→ 按人工门禁重测受影响用例 + U-3 升级路径。
+3. 全部通过后开 `dev → main` PR（Squash and merge），在 `main` 上打同号 tag 触发 `release.yml` 同步三仓。
+4. BRAT 更新 → 复核 U-3 与受影响用例。
 
 ## 结果记录模板（写入各测试库）
 
